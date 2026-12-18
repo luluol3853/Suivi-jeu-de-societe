@@ -1,244 +1,131 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎲 Scores Jeux de Société</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#a5432d">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Autour de la table">
+<title>Autour de la table — Scores</title>
 <style>
-  :root{--bg:#1e1b2e;--card:#2a2640;--acc:#f5a623;--txt:#eee;--mut:#9a95b5;--ok:#4caf50;--ko:#e5534b}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt)}
-  header{background:var(--card);padding:1rem;text-align:center}
-  h1{margin:0;color:var(--acc)}
-  nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:.8rem}
-  nav button{background:none;border:1px solid var(--acc);color:var(--acc)}
-  nav button.active{background:var(--acc);color:#000}
-  main{max-width:900px;margin:auto;padding:1rem}
-  section{display:none}section.active{display:block}
-  .card{background:var(--card);border-radius:10px;padding:1rem;margin-bottom:1rem}
-  button{background:var(--acc);border:none;color:#000;padding:.5rem 1rem;border-radius:6px;cursor:pointer;font-weight:600}
-  button.del{background:var(--ko);color:#fff;padding:.2rem .6rem}
-  button.sec{background:#444;color:#fff}
-  input,select{background:#14121f;color:var(--txt);border:1px solid #444;padding:.5rem;border-radius:6px}
-  table{width:100%;border-collapse:collapse;margin-top:.5rem}
-  th,td{padding:.45rem;text-align:left;border-bottom:1px solid #3a3555}
-  th{color:var(--acc)}
-  .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.4rem 0}
-  .mut{color:var(--mut);font-size:.9rem}
-  .medal{font-size:1.2rem}
-  .hist-item{border-left:4px solid var(--acc);padding-left:.8rem;margin-bottom:1rem}
+:root{color-scheme:light dark;--bg:#f4efe5;--paper:#fffdf8;--ink:#20251f;--muted:#687067;--line:#ded8ca;--accent:#a5432d;--accent-ink:#fffaf4;--gold:#d6a832;--green:#397354;--red:#ad3932;--soft:#eee8da;--shadow:0 12px 28px #40331a12;--radius:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#171a18;--paper:#222724;--ink:#f2f0e8;--muted:#adb5aa;--line:#39413b;--accent:#ed896b;--accent-ink:#211612;--gold:#e8bd53;--green:#80bd91;--red:#ef8278;--soft:#2b312d;--shadow:0 14px 32px #0005}}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg);scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,"Avenir Next",Avenir,"Segoe UI",sans-serif;overflow-x:hidden}button,input,select{font:inherit}button{min-height:46px;padding:.68rem 1rem;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:750;cursor:pointer;touch-action:manipulation;transition:transform .12s,filter .12s}button:hover{filter:brightness(1.05)}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px} :focus:not(:focus-visible){outline:none}button.secondary{background:var(--soft);color:var(--ink);border:1px solid var(--line)}button.danger{background:var(--red);color:#fff}button.icon{width:46px;min-width:46px;padding:0;display:inline-grid;place-items:center}button:disabled{opacity:.5;cursor:not-allowed}input,select{min-height:46px;min-width:0;padding:.68rem .78rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:11px;font-size:16px}input::placeholder{color:var(--muted)}select{max-width:100%}label{display:grid;gap:.35rem;color:var(--muted);font-size:.9rem;font-weight:700}header{background:var(--paper);border-bottom:1px solid var(--line);padding:1.15rem max(1.15rem,env(safe-area-inset-left));}
+.head-inner{max-width:1040px;margin:auto}.brandline{display:flex;align-items:center;justify-content:space-between;gap:1rem}.eyebrow{color:var(--accent);font-size:.75rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:.8rem}.brand-mark{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--soft);font-size:1.5rem}.brand h1{font:700 clamp(1.25rem,3vw,1.8rem)/1.1 Georgia,serif;letter-spacing:-.025em;margin:.1rem 0 0}.header-note{font-size:.88rem;color:var(--muted)}nav{max-width:1040px;margin:1.1rem auto 0;display:flex;gap:.45rem;flex-wrap:wrap}nav button{min-height:44px;background:transparent;color:var(--muted);border:1px solid transparent;padding:.5rem .75rem;font-size:.9rem}nav button.active{background:var(--soft);color:var(--accent);border-color:var(--line)}main{max-width:1040px;margin:auto;padding:1.25rem 1rem 5rem}section{display:none;animation:appear .18s ease}section.active{display:block}@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.section-intro{margin:0 0 1rem}.section-intro h2{font:700 clamp(1.5rem,4vw,2rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:.15rem 0}.section-intro p{margin:.35rem 0;color:var(--muted)}.card{padding:clamp(1rem,3vw,1.35rem);margin:0 0 1rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);box-shadow:var(--shadow)}.card h2,.card h3{font-family:Georgia,serif;letter-spacing:-.02em;margin:.1rem 0 .85rem}.card h2{font-size:1.35rem}.card h3{font-size:1.08rem}.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end;margin:.7rem 0}.row>*{flex:1 1 auto}.row button{flex:0 0 auto}.muted{color:var(--muted);font-size:.9rem}.tiny-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}.empty{border:1px dashed var(--line);border-radius:14px;padding:1.2rem;text-align:center;color:var(--muted)}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}table{width:100%;border-collapse:collapse;margin:.55rem 0 0}th,td{text-align:left;padding:.68rem .55rem;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}td input{width:min(8rem,100%)}.inline-player{display:flex;align-items:center;gap:.55rem}.inline-player strong{font-weight:750}.game-mode{font-size:.82rem;color:var(--muted)}.history-item{padding:1rem 0;border-bottom:1px solid var(--line)}.history-item:last-child{border-bottom:0}.history-title{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-weight:800}.history-item table{font-size:.93rem}.stat-pill{display:inline-flex;align-items:center;gap:.35rem;padding:.32rem .65rem;background:var(--soft);border-radius:999px;color:var(--muted);font-size:.84rem;font-weight:750}.medal{font-size:1.1rem}.rank-table{font-variant-numeric:tabular-nums}.rank-table td:first-child{font-weight:800}.live-shell{margin-top:1.25rem}.live-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}.live-name{font:700 1.4rem Georgia,serif;margin:0}.live-total-box{position:sticky;top:.45rem;z-index:5;margin:.85rem 0;padding:.85rem;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);box-shadow:var(--shadow)}.totals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:.5rem;margin-top:.55rem}.total-chip{min-width:0;padding:.55rem .7rem;border-radius:11px;background:var(--soft)}.total-chip .player-name{display:block;overflow-wrap:anywhere;color:var(--muted);font-size:.82rem}.total-chip strong{font-variant-numeric:tabular-nums;font-size:1.14rem}.round-card{padding:1rem;margin:.75rem 0;border:1px solid var(--line);border-radius:15px;background:var(--paper)}.round-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.5rem}.round-head h3{margin:0;font:700 1.1rem Georgia,serif}.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:.55rem}.score-player{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,120px);align-items:center;gap:.55rem;padding:.45rem .55rem;background:var(--soft);border-radius:11px}.score-player span{overflow-wrap:anywhere;font-weight:700}.score-player input{width:100%;text-align:right;font-variant-numeric:tabular-nums}.provisional{display:flex;flex-wrap:wrap;gap:.5rem}.provisional-item{padding:.55rem .72rem;background:var(--soft);border-radius:12px;font-size:.92rem}.provisional-item b{color:var(--accent)}.note{padding:.85rem 1rem;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;background:var(--soft);color:var(--muted);font-size:.9rem}.file-button{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.65rem .95rem;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-weight:750;color:var(--ink);cursor:pointer}.file-button input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1rem}.quick-table input{width:100%;max-width:125px}.score-controls{display:flex;align-items:center;gap:.25rem}.score-controls input{flex:1;min-width:65px}.score-controls button{min-height:40px;width:40px;min-width:40px;padding:0;font-size:.82rem}.order-controls{display:inline-flex;gap:.3rem}.order-controls button{min-height:38px;width:40px;min-width:40px;padding:0}.toast{position:fixed;z-index:60;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:.8rem;align-items:center;max-width:calc(100% - 2rem);padding:.65rem .8rem;background:var(--ink);color:var(--paper);border-radius:12px;box-shadow:var(--shadow)}.toast[hidden]{display:none}.toast button{min-height:38px;padding:.35rem .7rem;background:var(--gold);color:#211b0d}.modal-backdrop{position:fixed;inset:0;z-index:80;background:#0009;display:grid;place-items:center;padding:1rem}.modal-backdrop[hidden]{display:none}.modal{width:min(100%,440px);padding:1.2rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 55px #0006}.modal h2{font:700 1.35rem Georgia,serif}.modal-actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1rem}.quick-table td:last-child{width:56px}
+@media(max-width:640px){header{padding:.8rem 1rem .65rem}.brand-mark{width:40px;height:40px}.header-note{display:none}nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0;padding:.45rem .25rem calc(.45rem + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 24px #00000012}nav button{min-width:0;min-height:54px;padding:.38rem .12rem;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.1rem;font-size:.68rem;line-height:1.1;white-space:normal}nav button .nav-icon{font-size:1.1rem;line-height:1.15}main{padding:.9rem .75rem calc(6.5rem + env(safe-area-inset-bottom))}.card{border-radius:16px}.row>*{flex:1 1 100%}.row button{width:100%}.row select,.row input{width:100%}.row label{width:100%}.round-card{padding:.8rem}.score-grid{grid-template-columns:1fr}.score-player{grid-template-columns:minmax(0,1fr) minmax(100px,115px)}.totals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.table-wrap table{min-width:0}.rank-table th,.rank-table td{padding:.55rem .38rem;font-size:.82rem}.quick-table thead{display:none}.quick-table,.quick-table tbody,.quick-table tr,.quick-table td{display:block;width:100%}.quick-table tr{position:relative;padding:.65rem 3.4rem .65rem .65rem;margin:.55rem 0;background:var(--soft);border-radius:12px}.quick-table td{border:0;padding:.16rem 0}.quick-table td:last-child{position:absolute;right:.4rem;top:50%;width:auto;transform:translateY(-50%)}.quick-table td input{max-width:none}.history-title{align-items:flex-start}.history-item .table-wrap{overflow:visible}.history-item table td{padding:.45rem .3rem}}
+@media(max-width:365px){nav button{font-size:.61rem}.totals-grid{grid-template-columns:1fr 1fr}.brand h1{font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>🎲 Scores Jeux de Société</h1>
-  <nav>
-    <button data-tab="partie" class="active">➕ Nouvelle partie</button>
-    <button data-tab="jeux">🎮 Jeux & Joueurs</button>
-    <button data-tab="clJeu">🏆 Classement par jeu</button>
-    <button data-tab="clGen">🌍 Classement général</button>
-    <button data-tab="histo">📜 Historique</button>
-    <button data-tab="data">💾 Données</button>
-  </nav>
-</header>
+<header><div class="head-inner"><div class="brandline"><div class="brand"><div class="brand-mark" aria-hidden="true">🎲</div><div><div class="eyebrow">Carnet de table</div><h1>Autour de la table</h1></div></div><div class="header-note">Scores, manches et souvenirs de jeu</div></div></div>
+<nav role="tablist" aria-label="Navigation principale">
+<button role="tab" aria-controls="partie" aria-selected="true" id="tab-partie" data-tab="partie" class="active"><span class="nav-icon">▶</span><span>Partie</span></button><button role="tab" aria-controls="jeux" aria-selected="false" id="tab-jeux" data-tab="jeux"><span class="nav-icon">♟</span><span>Jeux</span></button><button role="tab" aria-controls="clJeu" aria-selected="false" id="tab-clJeu" data-tab="clJeu"><span class="nav-icon">🏆</span><span>Par jeu</span></button><button role="tab" aria-controls="clGen" aria-selected="false" id="tab-clGen" data-tab="clGen"><span class="nav-icon">🌍</span><span>Général</span></button><button role="tab" aria-controls="histo" aria-selected="false" id="tab-histo" data-tab="histo"><span class="nav-icon">▤</span><span>Historique</span></button><button role="tab" aria-controls="data" aria-selected="false" id="tab-data" data-tab="data"><span class="nav-icon">💾</span><span>Données</span></button>
+</nav></header>
 <main>
-
-<!-- NOUVELLE PARTIE -->
-<section id="partie" class="active">
-  <div class="card">
-    <h2>Nouvelle partie</h2>
-    <div class="row">
-      <label>Jeu : <select id="pGame"></select></label>
-      <label>Date : <input type="date" id="pDate"></label>
-    </div>
-    <p class="mut" id="pModeInfo"></p>
-    <div class="row">
-      <select id="pAddPlayer"></select>
-      <button class="sec" onclick="addPlayerToMatch()">Ajouter le joueur</button>
-      <input id="pNewPlayer" placeholder="ou nouveau joueur">
-      <button class="sec" onclick="addNewPlayerToMatch()">Créer + ajouter</button>
-    </div>
-    <table><thead><tr><th>Joueur</th><th id="pValHead">Score</th><th></th></tr></thead><tbody id="pRows"></tbody></table>
-    <br><button onclick="saveMatch()">✅ Enregistrer la partie</button>
-  </div>
-</section>
-
-<!-- JEUX & JOUEURS -->
-<section id="jeux">
-  <div class="card">
-    <h2>Ajouter un jeu</h2>
-    <div class="row">
-      <input id="gName" placeholder="Nom du jeu">
-      <select id="gMode">
-        <option value="high">Score — le plus haut gagne</option>
-        <option value="low">Score — le plus bas gagne</option>
-        <option value="rank">Classement direct (1er, 2e…)</option>
-      </select>
-      <button onclick="addGame()">Ajouter</button>
-    </div>
-    <table><thead><tr><th>Jeu</th><th>Type</th><th>Parties</th><th></th></tr></thead><tbody id="gList"></tbody></table>
-  </div>
-  <div class="card">
-    <h2>Joueurs</h2>
-    <div class="row"><input id="plName" placeholder="Nom du joueur"><button onclick="addPlayer()">Ajouter</button></div>
-    <table><thead><tr><th>Joueur</th><th>Parties</th><th></th></tr></thead><tbody id="plList"></tbody></table>
-  </div>
-</section>
-
-<!-- CLASSEMENT PAR JEU -->
-<section id="clJeu">
-  <div class="card">
-    <h2>Classement par jeu</h2>
-    <select id="clGame" onchange="renderRankGame()"></select>
-    <div id="clGameTable"></div>
-  </div>
-</section>
-
-<!-- CLASSEMENT GENERAL -->
-<section id="clGen">
-  <div class="card">
-    <h2>Classement général (tous jeux)</h2>
-    <div id="clGenTable"></div>
-  </div>
-</section>
-
-<!-- HISTORIQUE -->
-<section id="histo">
-  <div class="card">
-    <h2>Historique des parties</h2>
-    <div class="row">Filtrer : <select id="hFilter" onchange="renderHistory()"></select></div>
-    <div id="hList"></div>
-  </div>
-</section>
-
-<!-- DONNEES -->
-<section id="data">
-  <div class="card">
-    <h2>Sauvegarde</h2>
-    <p class="mut">Les données sont enregistrées dans votre navigateur (localStorage). Exportez-les pour les sauvegarder ou les transférer sur un autre appareil.</p>
-    <div class="row">
-      <button onclick="exportData()">⬇️ Exporter (JSON)</button>
-      <label class="sec" style="cursor:pointer"><input type="file" id="imp" accept=".json" hidden onchange="importData(event)"><button class="sec" onclick="document.getElementById('imp').click()">⬆️ Importer</button></label>
-      <button class="del" onclick="resetAll()">🗑️ Tout effacer</button>
-    </div>
-    <h3>Calcul des points</h3>
-    <p class="mut">À chaque partie à N joueurs, un joueur classé P gagne <b>(N − P) / (N − 1) × 100</b> points de performance (1er = 100, dernier = 0, en cas d'égalité, les joueurs ont la même place). Les classements sont triés par <b>performance moyenne</b>, puis par nombre de victoires.</p>
-  </div>
-</section>
+<section id="partie" role="tabpanel" aria-labelledby="tab-partie" class="active"><div class="section-intro"><div class="eyebrow">La table est prête ?</div><h2>Nouvelle partie</h2><p>Choisissez le jeu et les joueurs. Notez les manches au fil de la partie, ou gardez la saisie rapide.</p></div>
+<div class="card"><div id="setupPanel"><div class="row"><label>Jeu<select id="pGame"></select></label><label>Date<input type="date" id="pDate"></label></div><p class="muted" id="pModeInfo"></p><div class="row"><label>Ajouter un joueur<select id="pAddPlayer"></select></label><button class="secondary" onclick="addPlayerToMatch()">＋ Ajouter à la table</button></div><div class="row"><label>Créer un nouveau joueur<input id="pNewPlayer" placeholder="Nom du joueur" autocomplete="off"></label><button class="secondary" onclick="addNewPlayerToMatch()">Créer et ajouter</button></div><div id="selectedPlayers"></div><div class="actions"><button id="startLiveBtn" onclick="startLiveMatch()">▶ Commencer la partie</button></div><p class="muted" id="startHelp">Choisissez au moins deux joueurs pour démarrer les manches. La saisie rapide reste disponible ci-dessous.</p></div>
+<div id="quickEntry"><div class="panel-heading"><h3>Saisie rapide</h3><span class="stat-pill">Tous les scores en une fois</span></div><div class="table-wrap"><table class="quick-table"><thead><tr><th>Joueur</th><th id="pValHead">Score</th><th></th></tr></thead><tbody id="pRows"></tbody></table></div><div class="actions"><button onclick="saveMatch()">✓ Enregistrer la partie</button></div></div>
+<div id="livePanel" class="live-shell" style="display:none"><div class="live-top"><div><div class="eyebrow">Partie en cours</div><h2 class="live-name">Les manches s'additionnent</h2><p class="muted" id="liveInfo"></p></div></div><div id="liveTotals" class="live-total-box" aria-live="polite" aria-atomic="true"></div><div id="liveTable"></div><div class="card" style="box-shadow:none;margin-top:.8rem"><h3>Classement provisoire</h3><div id="liveRanking" class="provisional" aria-live="polite" aria-atomic="true"></div></div><div class="actions"><button onclick="addLiveRound()">＋ Ajouter une manche</button><button onclick="finishLiveMatch()">🏁 Fin de partie</button><button class="danger" onclick="abandonLiveMatch()">Abandonner</button></div></div>
+</div></section>
+<section id="jeux" role="tabpanel" aria-labelledby="tab-jeux"><div class="section-intro"><div class="eyebrow">Le catalogue</div><h2>Jeux & joueurs</h2><p>Définissez le sens du score de chaque jeu : le plus haut ou le plus bas l'emporte.</p></div><div class="card"><h2>Ajouter un jeu</h2><div class="row"><label>Nom du jeu<input id="gName" placeholder="Ex. 7 Wonders"></label><label>Règle du score<select id="gMode"><option value="high">Le score le plus haut gagne</option><option value="low">Le score le plus bas gagne</option><option value="rank">Classement direct (1er, 2e…)</option></select></label><button onclick="addGame()">Ajouter le jeu</button></div><div class="table-wrap"><table><thead><tr><th>Jeu</th><th>Règle</th><th>Parties</th><th></th></tr></thead><tbody id="gList"></tbody></table></div></div><div class="card"><h2>Joueurs</h2><div class="row"><label>Nom du joueur<input id="plName" placeholder="Prénom ou pseudo" autocomplete="off"></label><button onclick="addPlayer()">Ajouter le joueur</button></div><div class="table-wrap"><table><thead><tr><th>Joueur</th><th>Parties</th><th></th></tr></thead><tbody id="plList"></tbody></table></div></div></section>
+<section id="clJeu" role="tabpanel" aria-labelledby="tab-clJeu"><div class="section-intro"><div class="eyebrow">Palmarès</div><h2>Classement par jeu</h2><p>Performance moyenne, victoires et podiums.</p></div><div class="card"><label>Choisir un jeu<select id="clGame" onchange="renderRankGame()"></select></label><div id="clGameTable" aria-live="polite"></div></div></section>
+<section id="clGen" role="tabpanel" aria-labelledby="tab-clGen"><div class="section-intro"><div class="eyebrow">Tous les plateaux</div><h2>Classement général</h2><p>Comparaison des performances sur l'ensemble de vos jeux.</p></div><div class="card"><div id="clGenTable" aria-live="polite"></div></div></section>
+<section id="histo" role="tabpanel" aria-labelledby="tab-histo"><div class="section-intro"><div class="eyebrow">Les bons souvenirs</div><h2>Historique des parties</h2><p>Retrouvez les résultats enregistrés et les manches des parties en direct.</p></div><div class="card"><label>Filtrer par jeu<select id="hFilter" onchange="renderHistory()"></select></label><div id="hList"></div></div></section>
+<section id="data" role="tabpanel" aria-labelledby="tab-data"><div class="section-intro"><div class="eyebrow">Vos données restent à vous</div><h2>Sauvegarde & transfert</h2><p>Stockage local par défaut ; le transfert distant reste facultatif et passe uniquement par votre gist GitHub privé.</p></div><div class="card"><p class="muted">Exportez un fichier JSON pour garder une copie ou le transférer sur un autre appareil. Les anciennes sauvegardes restent compatibles.</p><div class="actions"><button onclick="exportData()">⬇ Exporter en JSON</button><button class="secondary" onclick="shareExport()">↗ Partager le fichier</button><label class="file-button">⬆ Importer un JSON<input type="file" id="imp" accept=".json,application/json" onchange="importData(event)"></label><button class="secondary" id="installBtn" hidden onclick="installApp()">＋ Installer l’application</button><span class="muted" id="iosInstallHelp" hidden>Sur iPhone/iPad : dans Safari, touchez Partager puis « Sur l’écran d’accueil ».</span><button class="danger" onclick="resetAll()">Tout effacer</button></div><hr><h3>Synchronisation entre appareils (facultative)</h3><p>La synchronisation utilise un <b>gist privé GitHub</b> : créez un jeton personnel avec uniquement la portée <code>gist</code>. Le jeton est conservé dans le stockage local de ce navigateur et envoyé à GitHub lors de la synchronisation. Il n’est ni chiffré ni envoyé à un serveur tiers. Ne l’utilisez pas sur un appareil partagé ; vous pouvez le révoquer dans GitHub et l’effacer ici.</p><div class="note"><b>Attention sécurité :</b> ce jeton donne accès à vos gist. Créez un jeton dédié avec le minimum d’autorisations, ne partagez pas votre appareil et révoquez-le dès que vous n’en avez plus besoin. Un gist privé n’est pas un coffre-fort : toute personne ayant son URL et les droits requis peut y accéder.</div><div class="row"><label>Jeton d’accès GitHub (scope gist)<input id="gistToken" type="password" autocomplete="off" placeholder="ghp_…"></label><label>ID du gist privé (vide = création au premier envoi)<input id="gistId" autocomplete="off" placeholder="Ex. a1b2c3…"></label></div><div class="actions"><button onclick="sendGist()">↑ Envoyer</button><button class="secondary" onclick="fetchGist()">↓ Récupérer & fusionner</button><button class="secondary" onclick="forgetGistToken()">Effacer le jeton local</button></div><p id="syncStatus" class="muted" role="status" aria-live="polite"></p><div class="note" style="margin-top:1.2rem"><b>Calcul des points de performance.</b> À N joueurs, la position P rapporte (N − P) / (N − 1) × 100 points ; les joueurs à égalité partagent la même position. Le classement est trié par performance moyenne, puis par victoires.</div></div></section>
 </main>
-
+<div id="undoToast" class="toast" role="status" aria-live="polite" hidden><span id="undoMessage"></span><button onclick="undoLast()">Annuler</button></div>
+<div id="deleteDialog" class="modal-backdrop" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle" aria-describedby="deleteDesc"><h2 id="deleteTitle">Supprimer ce jeu ?</h2><p id="deleteDesc"></p><label>Pour confirmer, saisissez le nom exact du jeu<input id="deleteGameName" autocomplete="off"></label><div class="modal-actions"><button class="secondary" onclick="closeDeleteDialog()">Annuler</button><button class="danger" id="confirmDeleteGame" disabled onclick="confirmDeleteGameNow()">Supprimer définitivement</button></div></div></div>
 <script>
+'use strict';
 const KEY='boardgame-scores-v1';
-let db=JSON.parse(localStorage.getItem(KEY)||'null')||{games:[],players:[],matches:[]};
-let current=[]; // joueurs de la partie en cours
 const MODES={high:'Plus haut gagne',low:'Plus bas gagne',rank:'Classement direct'};
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));renderAll();};
-const gName=id=>(db.games.find(g=>g.id===id)||{}).name||'?';
-const pName=id=>(db.players.find(p=>p.id===id)||{}).name||'?';
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const medal=p=>p===1?'🥇':p===2?'🥈':p===3?'🥉':p;
-
-// Onglets
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('active'));
-  b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');
-});
-
-// Jeux / joueurs
-function addGame(){const n=document.getElementById('gName').value.trim();if(!n)return;
-  if(db.games.some(g=>g.name.toLowerCase()===n.toLowerCase()))return alert('Jeu déjà existant');
-  db.games.push({id:uid(),name:n,mode:document.getElementById('gMode').value});
-  document.getElementById('gName').value='';save();}
-function delGame(id){if(!confirm('Supprimer ce jeu ET ses parties ?'))return;
-  db.games=db.games.filter(g=>g.id!==id);db.matches=db.matches.filter(m=>m.game!==id);save();}
-function createPlayer(n){n=n.trim();if(!n)return null;
-  let p=db.players.find(p=>p.name.toLowerCase()===n.toLowerCase());
-  if(!p){p={id:uid(),name:n};db.players.push(p);}return p;}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const defaultDB=()=>({games:[],players:[],matches:[]});
+function loadDB(){try{const raw=localStorage.getItem(KEY);if(!raw)return defaultDB();const d=JSON.parse(raw);if(!d||typeof d!=='object')return defaultDB();if(!Array.isArray(d.games))d.games=[];if(!Array.isArray(d.players))d.players=[];if(!Array.isArray(d.matches))d.matches=[];d.games.forEach(g=>{if(!g.mode)g.mode='high';});if(d.inProgress&&(!Array.isArray(d.inProgress.players)||!Array.isArray(d.inProgress.rounds)||!d.games.some(g=>g.id===d.inProgress.game)))delete d.inProgress;return d;}catch(e){console.warn('Données locales illisibles ; démarrage avec une base vide.',e);return defaultDB();}}
+let db=loadDB(),current=[];
+const UNDO_KEY='boardgame-scores-undo-v1';let undoStack=[],undoTimer;
+const persist=()=>{db.updatedAt=new Date().toISOString();localStorage.setItem(KEY,JSON.stringify(db));};
+const snapshot=()=>JSON.stringify({db,current});
+function recordUndo(label,source=snapshot()){undoStack.push({label,state:source});if(undoStack.length>40)undoStack.shift();showUndo(label);}
+function showUndo(label){const box=document.getElementById('undoToast');document.getElementById('undoMessage').textContent=label;box.hidden=false;clearTimeout(undoTimer);undoTimer=setTimeout(()=>box.hidden=true,7000);}
+function undoLast(){const x=undoStack.pop();if(!x)return;try{const state=JSON.parse(x.state);db=state.db;current=state.current||[];persist();renderAll();document.getElementById('undoToast').hidden=true;}catch(e){console.error(e);}}
+const save=()=>{persist();renderAll();};
+const persistLive=()=>persist();
+const gName=id=>(db.games.find(g=>g.id===id)||{}).name||'Jeu supprimé';
+const pName=id=>(db.players.find(p=>p.id===id)||{}).name||'Joueur supprimé';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const medal=p=>p===1?'🥇':p===2?'🥈':p===3?'🥉':String(p);
+function scoreInput(value,aria,handler){return `<input type="number" step="any" inputmode="numeric" pattern="-?[0-9]*[.,]?[0-9]*" value="${esc(value)}" aria-label="${esc(aria)}" oninput="${handler}">`;}
+// Navigation
+ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,main section').forEach(e=>e.classList.remove('active'));document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));b.classList.add('active');const panel=document.getElementById(b.dataset.tab);panel.classList.add('active');panel.setAttribute('tabindex','-1');panel.focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});});
+// Catalogue
+function addGame(){const input=document.getElementById('gName'),n=input.value.trim();if(!n)return alert('Saisissez le nom du jeu.');if(db.games.some(g=>g.name.toLowerCase()===n.toLowerCase()))return alert('Ce jeu existe déjà.');db.games.push({id:uid(),name:n,mode:document.getElementById('gMode').value,createdAt:new Date().toISOString()});input.value='';save();}
+let pendingGameDelete=null,deleteReturnFocus=null;function delGame(id){const g=db.games.find(x=>x.id===id);if(!g)return;pendingGameDelete=id;deleteReturnFocus=document.activeElement;const count=db.matches.filter(m=>m.game===id).length;document.getElementById('deleteDesc').textContent=`« ${g.name} » possède ${count} partie(s) dans l’historique. La suppression effacera aussi ces résultats${db.inProgress?.game===id?' et la partie en cours':''}.`;const inp=document.getElementById('deleteGameName');inp.value='';document.getElementById('confirmDeleteGame').disabled=true;document.getElementById('deleteDialog').hidden=false;inp.oninput=()=>document.getElementById('confirmDeleteGame').disabled=inp.value!==g.name;inp.focus();}
+function closeDeleteDialog(){document.getElementById('deleteDialog').hidden=true;pendingGameDelete=null;deleteReturnFocus?.focus();}
+function confirmDeleteGameNow(){const id=pendingGameDelete,g=db.games.find(x=>x.id===id);if(!g||document.getElementById('deleteGameName').value!==g.name)return;recordUndo('Jeu et historique supprimés');db.games=db.games.filter(x=>x.id!==id);db.matches=db.matches.filter(m=>m.game!==id);if(db.inProgress?.game===id)delete db.inProgress;closeDeleteDialog();save();}
+function createPlayer(n){n=n.trim();if(!n)return null;let p=db.players.find(x=>x.name.toLowerCase()===n.toLowerCase());if(!p){p={id:uid(),name:n,createdAt:new Date().toISOString()};db.players.push(p);}return p;}
 function addPlayer(){const i=document.getElementById('plName');if(createPlayer(i.value)){i.value='';save();}}
-function delPlayer(id){if(db.matches.some(m=>m.results.some(r=>r.player===id)))return alert('Ce joueur a des parties enregistrées.');
-  db.players=db.players.filter(p=>p.id!==id);save();}
-
-// Partie en cours
-function addPlayerToMatch(){const id=document.getElementById('pAddPlayer').value;
-  if(id&&!current.some(c=>c.player===id))current.push({player:id,val:''});renderMatch();}
-function addNewPlayerToMatch(){const i=document.getElementById('pNewPlayer');const p=createPlayer(i.value);
-  if(!p)return;i.value='';save();if(!current.some(c=>c.player===p.id))current.push({player:p.id,val:''});renderMatch();}
-function renderMatch(){
-  const g=db.games.find(g=>g.id===document.getElementById('pGame').value);
-  const isRank=g&&g.mode==='rank';
-  document.getElementById('pModeInfo').textContent=g?'Type : '+MODES[g.mode]:'Ajoutez d\'abord un jeu dans l\'onglet « Jeux & Joueurs ».';
-  document.getElementById('pValHead').textContent=isRank?'Position (1 = 1er)':'Score';
-  document.getElementById('pRows').innerHTML=current.map((c,i)=>`<tr><td>${esc(pName(c.player))}</td>
-   <td><input type="number" value="${c.val}" oninput="current[${i}].val=this.value" style="width:110px"></td>
-   <td><button class="del" onclick="current.splice(${i},1);renderMatch()">✕</button></td></tr>`).join('');
-}
-function computePositions(results,mode){
-  const sorted=[...results].sort((a,b)=>mode==='high'?b.val-a.val:a.val-b.val);
-  sorted.forEach((r,i)=>{r.pos=(i>0&&r.val===sorted[i-1].val)?sorted[i-1].pos:i+1;});
-  return sorted;}
-function saveMatch(){
-  const gid=document.getElementById('pGame').value,g=db.games.find(x=>x.id===gid);
-  if(!g)return alert('Choisissez un jeu');
-  if(current.length<2)return alert('Il faut au moins 2 joueurs');
-  if(current.some(c=>c.val===''||isNaN(+c.val)))return alert('Renseignez toutes les valeurs');
-  const res=computePositions(current.map(c=>({player:c.player,val:+c.val})),g.mode==='rank'?'low':g.mode);
-  db.matches.push({id:uid(),game:gid,date:document.getElementById('pDate').value||new Date().toISOString().slice(0,10),mode:g.mode,results:res});
-  current=[];save();alert('Partie enregistrée ! 🎉');}
-
+function delPlayer(id){if(db.inProgress?.players.includes(id))return alert('Ce joueur participe à la partie en cours.');if(db.matches.some(m=>m.results?.some(r=>r.player===id)))return alert('Ce joueur a des parties enregistrées.');recordUndo('Joueur supprimé');db.players=db.players.filter(p=>p.id!==id);current=current.filter(c=>c.player!==id);save();}
+// Mise en place et saisie rapide
+function addPlayerToMatch(){const id=document.getElementById('pAddPlayer').value;if(id&&!current.some(c=>c.player===id))current.push({player:id,val:''});renderMatch();}
+function addNewPlayerToMatch(){const i=document.getElementById('pNewPlayer'),p=createPlayer(i.value);if(!p)return;i.value='';if(!current.some(c=>c.player===p.id))current.push({player:p.id,val:''});save();}
+function removeQuickPlayer(i){current.splice(i,1);renderMatch();}
+function moveQuickPlayer(i,delta){const j=i+delta;if(j<0||j>=current.length)return;[current[i],current[j]]=[current[j],current[i]];renderMatch();}
+function moveLivePlayer(i,delta){const l=db.inProgress,j=i+delta;if(!l||j<0||j>=l.players.length)return;recordUndo('Ordre des joueurs modifié');[l.players[i],l.players[j]]=[l.players[j],l.players[i]];l.rounds.forEach(r=>{[r[i],r[j]]=[r[j],r[i]];});persistLive();renderLiveMatch();}
+function adjustLiveScore(ri,pi,delta){const inp=document.querySelector(`[data-score="${ri}-${pi}"]`);recordUndo('Score modifié',snapshot());window._scoreEditSnapshot=null;const old=inp.value===''?0:Number(inp.value);inp.value=String(old+delta);window._quickAdjust=true;setLiveScore(ri,pi,inp.value);window._quickAdjust=false;}
+function updateQuickScore(i,v){current[i].val=v;}
+function renderMatch(){const live=db.inProgress,gid=live?live.game:document.getElementById('pGame').value,g=db.games.find(x=>x.id===gid),isLive=!!live,isRank=g&&g.mode==='rank';if(live){document.getElementById('pGame').value=live.game;document.getElementById('pDate').value=live.date;}
+ document.getElementById('setupPanel').style.display=isLive?'none':'';document.getElementById('quickEntry').style.display=isLive?'none':'';document.getElementById('livePanel').style.display=isLive?'':'none';
+ if(!isLive){document.getElementById('pModeInfo').textContent=g?`Mode : ${MODES[g.mode]||MODES.high}${isRank?' — la saisie rapide permet de saisir directement les positions.':''} `:'Ajoutez un jeu dans l’onglet « Jeux » pour commencer.';document.getElementById('startLiveBtn').style.display=(g&&!isRank)?'':'none';document.getElementById('startHelp').style.display=(g&&!isRank)?'':'none';document.getElementById('pValHead').textContent=isRank?'Position (1 = 1er)':'Score';document.getElementById('selectedPlayers').innerHTML=current.length?`<div class="tiny-label">À la table · ${current.length} joueur(s)</div><div class="actions" style="margin:.4rem 0">${current.map((c,i)=>`<span class="stat-pill">${esc(pName(c.player))}<span class="order-controls"><button class="secondary" onclick="moveQuickPlayer(${i},-1)" aria-label="Monter ${esc(pName(c.player))}" ${i===0?'disabled':''}>↑</button><button class="secondary" onclick="moveQuickPlayer(${i},1)" aria-label="Descendre ${esc(pName(c.player))}" ${i===current.length-1?'disabled':''}>↓</button><button class="danger" onclick="removeQuickPlayer(${i})" aria-label="Retirer ${esc(pName(c.player))}">×</button></span></span>`).join('')}</div>`:'<p class="muted">Aucun joueur sélectionné pour le moment.</p>';
+ document.getElementById('pRows').innerHTML=current.map((c,i)=>`<tr><td><b>${esc(pName(c.player))}</b></td><td>${scoreInput(c.val,`Score de ${pName(c.player)}`,`updateQuickScore(${i},this.value)`)}</td><td><button class="icon danger" onclick="removeQuickPlayer(${i})" aria-label="Retirer ${esc(pName(c.player))}">×</button></td></tr>`).join('');return;}renderLiveMatch();}
+function startLiveMatch(){const gid=document.getElementById('pGame').value,g=db.games.find(x=>x.id===gid);if(!g)return alert('Choisissez un jeu.');if(g.mode==='rank')return alert('Le classement direct utilise la saisie rapide.');if(current.length<2)return alert('Ajoutez au moins deux joueurs à la table.');db.inProgress={game:gid,mode:g.mode,date:document.getElementById('pDate').value||new Date().toISOString().slice(0,10),players:current.map(c=>c.player),rounds:[],updatedAt:new Date().toISOString()};persistLive();renderAll();}
+function addLiveRound(){if(!db.inProgress)return;recordUndo('Manche ajoutée');db.inProgress.rounds.push(db.inProgress.players.map(()=>''));persistLive();renderLiveMatch();}
+function setLiveScore(roundIndex,playerIndex,value){if(!db.inProgress||!db.inProgress.rounds[roundIndex])return;if(!window._quickAdjust&&!window._scoreEditSnapshot)window._scoreEditSnapshot=snapshot();db.inProgress.rounds[roundIndex][playerIndex]=value;db.inProgress.updatedAt=new Date().toISOString();persistLive();renderLiveTotals();renderLiveSummary();}
+function deleteLiveRound(i){if(!db.inProgress)return;if(!confirm(`Supprimer la manche ${i+1} et ses scores ?`))return;recordUndo('Manche supprimée');db.inProgress.rounds.splice(i,1);persistLive();renderLiveMatch();}
+function liveTotals(){const live=db.inProgress;if(!live)return[];return live.players.map((player,i)=>({player,val:live.rounds.reduce((sum,round)=>sum+(round[i]===''?0:Number(round[i])),0)}));}
+function computePositions(results,mode){const sorted=results.map(r=>({...r})).sort((a,b)=>mode==='high'?b.val-a.val:a.val-b.val);sorted.forEach((r,i)=>{r.pos=i>0&&r.val===sorted[i-1].val?sorted[i-1].pos:i+1;});return sorted;}
+function renderLiveTotals(){if(!db.inProgress)return;const totals=liveTotals();document.getElementById('liveTotals').innerHTML=`<div class="tiny-label">Totaux cumulés · ${db.inProgress.rounds.length} manche(s)</div><div class="totals-grid">${totals.map(t=>`<div class="total-chip"><span class="player-name">${esc(pName(t.player))}</span><strong>${Number.isFinite(t.val)?t.val:0} pts</strong></div>`).join('')}</div>`;}
+function renderLiveSummary(){if(!db.inProgress)return;const ranked=computePositions(liveTotals(),db.inProgress.mode);document.getElementById('liveRanking').innerHTML=ranked.length?ranked.map(r=>`<span class="provisional-item"><b>${medal(r.pos)}</b> ${esc(pName(r.player))} · ${r.val} pts</span>`).join(''):'<span class="muted">Ajoutez une manche pour afficher les totaux.</span>';}
+function renderLiveMatch(){const live=db.inProgress;if(!live)return;const d=new Date(`${live.date}T12:00:00`);document.getElementById('liveInfo').textContent=`${gName(live.game)} · ${Number.isNaN(+d)?live.date:d.toLocaleDateString('fr-FR')} · ${live.rounds.length} manche(s)`;renderLiveTotals();document.getElementById('liveTable').innerHTML=live.rounds.length?live.rounds.map((round,i)=>`<article class="round-card"><div class="round-head"><h3>Manche ${i+1}</h3><button class="icon danger" onclick="deleteLiveRound(${i})" aria-label="Supprimer la manche ${i+1}">×</button></div><div class="score-grid">${live.players.map((id,j)=>`<div class="score-player"><span>${esc(pName(id))}<span class="order-controls"><button class="secondary" onclick="moveLivePlayer(${j},-1)" aria-label="Monter ${esc(pName(id))}" ${j===0?'disabled':''}>↑</button><button class="secondary" onclick="moveLivePlayer(${j},1)" aria-label="Descendre ${esc(pName(id))}" ${j===live.players.length-1?'disabled':''}>↓</button></span></span><div class="score-controls"><button class="secondary" aria-label="Ajouter 1 à ${esc(pName(id))}" onclick="adjustLiveScore(${i},${j},1)">+1</button><button class="secondary" aria-label="Ajouter 5 à ${esc(pName(id))}" onclick="adjustLiveScore(${i},${j},5)">+5</button>${scoreInput(round[j]??'',`Manche ${i+1}, score de ${pName(id)}`,`setLiveScore(${i},${j},this.value)`).replace('<input','<input data-score="'+i+'-'+j+'" onfocus="window._scoreEditSnapshot=snapshot()" onchange="recordUndo(\'Score modifié\',window._scoreEditSnapshot||snapshot());window._scoreEditSnapshot=null"')}<button class="secondary" aria-label="Retirer 1 à ${esc(pName(id))}" onclick="adjustLiveScore(${i},${j},-1)">−1</button><button class="secondary" aria-label="Retirer 5 à ${esc(pName(id))}" onclick="adjustLiveScore(${i},${j},-5)">−5</button></div></div>`).join('')}</div></article>`).join(''):'<div class="empty">Aucune manche pour l’instant.<br>Appuyez sur « Ajouter une manche » après le premier tour.</div>';renderLiveSummary();}
+function finishLiveMatch(){const live=db.inProgress;if(!live)return;if(!live.rounds.length)return alert('Ajoutez au moins une manche avant de terminer.');if(live.rounds.some(r=>r.length!==live.players.length||r.some(v=>v===''||!Number.isFinite(Number(v)))))return alert('Renseignez un score numérique pour chaque joueur à chaque manche.');if(!confirm('Finir la partie et enregistrer les positions finales dans l’historique ?'))return;const g=db.games.find(x=>x.id===live.game);if(!g)return alert('Le jeu associé à cette partie est introuvable.');recordUndo('Partie terminée');const results=computePositions(liveTotals(),live.mode);db.matches.push({id:uid(),game:live.game,date:live.date,createdAt:new Date().toISOString(),mode:live.mode,results,rounds:live.rounds.map(r=>r.map(Number))});delete db.inProgress;current=[];save();alert('Partie enregistrée dans l’historique.');}
+function abandonLiveMatch(){if(!db.inProgress||!confirm('Abandonner cette partie ? Les manches saisies seront perdues.'))return;recordUndo('Partie abandonnée');delete db.inProgress;current=[];save();}
+function saveMatch(){const gid=document.getElementById('pGame').value,g=db.games.find(x=>x.id===gid);if(!g)return alert('Choisissez un jeu.');if(current.length<2)return alert('Ajoutez au moins deux joueurs.');if(current.some(c=>c.val===''||!Number.isFinite(Number(c.val))))return alert('Renseignez une valeur numérique pour chaque joueur.');const mode=g.mode==='rank'?'low':g.mode,results=computePositions(current.map(c=>({player:c.player,val:Number(c.val)})),mode);recordUndo('Partie enregistrée');db.matches.push({id:uid(),game:gid,date:document.getElementById('pDate').value||new Date().toISOString().slice(0,10),createdAt:new Date().toISOString(),mode:g.mode,results});current=[];save();alert('Partie enregistrée !');}
 // Classements
-function standings(matches){
-  const s={};
-  matches.forEach(m=>{const n=m.results.length;
-    m.results.forEach(r=>{const o=s[r.player]??={player:r.player,games:0,wins:0,perf:0,pos:0,podium:0};
-      o.games++;o.pos+=r.pos;o.perf+=n>1?(n-r.pos)/(n-1)*100:100;
-      if(r.pos===1)o.wins++;if(r.pos<=3)o.podium++;});});
-  return Object.values(s).map(o=>({...o,avgPerf:o.perf/o.games,avgPos:o.pos/o.games}))
-    .sort((a,b)=>b.avgPerf-a.avgPerf||b.wins-a.wins||b.games-a.games);}
-function standingsTable(list){
-  if(!list.length)return '<p class="mut">Aucune partie pour l\'instant.</p>';
-  return `<table><thead><tr><th>#</th><th>Joueur</th><th>Perf. moy.</th><th>Victoires</th><th>Podiums</th><th>Pos. moy.</th><th>Parties</th></tr></thead><tbody>`+
-   list.map((o,i)=>`<tr><td class="medal">${medal(i+1)}</td><td>${esc(pName(o.player))}</td><td>${o.avgPerf.toFixed(1)}</td>
-   <td>${o.wins} (${Math.round(o.wins/o.games*100)}%)</td><td>${o.podium}</td><td>${o.avgPos.toFixed(2)}</td><td>${o.games}</td></tr>`).join('')+'</tbody></table>';}
-function renderRankGame(){const gid=document.getElementById('clGame').value;
-  document.getElementById('clGameTable').innerHTML=standingsTable(standings(db.matches.filter(m=>m.game===gid)));}
-
+function standings(matches){const s={};matches.forEach(m=>{if(!Array.isArray(m.results))return;const n=m.results.length;m.results.forEach(r=>{if(!r.player||!Number.isFinite(Number(r.pos)))return;const o=s[r.player]??={player:r.player,games:0,wins:0,perf:0,pos:0,podium:0};o.games++;o.pos+=Number(r.pos);o.perf+=n>1?(n-Number(r.pos))/(n-1)*100:100;if(Number(r.pos)===1)o.wins++;if(Number(r.pos)<=3)o.podium++;});});return Object.values(s).map(o=>({...o,avgPerf:o.perf/o.games,avgPos:o.pos/o.games})).sort((a,b)=>b.avgPerf-a.avgPerf||b.wins-a.wins||b.games-a.games);}
+function standingsTable(list){if(!list.length)return '<p class="empty">Aucune partie enregistrée pour l’instant.</p>';return `<div class="table-wrap"><table class="rank-table"><thead><tr><th>#</th><th>Joueur</th><th>Perf. moy.</th><th>Victoires</th><th>Podiums</th><th>Pos. moy.</th><th>Parties</th></tr></thead><tbody>${list.map((o,i)=>`<tr><td class="medal">${medal(i+1)}</td><td>${esc(pName(o.player))}</td><td>${o.avgPerf.toFixed(1)}</td><td>${o.wins} (${Math.round(o.wins/o.games*100)} %)</td><td>${o.podium}</td><td>${o.avgPos.toFixed(2)}</td><td>${o.games}</td></tr>`).join('')}</tbody></table></div>`;}
+function renderRankGame(){const gid=document.getElementById('clGame').value;document.getElementById('clGameTable').innerHTML=standingsTable(standings(db.matches.filter(m=>m.game===gid)));}
 // Historique
-function renderHistory(){
-  const f=document.getElementById('hFilter').value;
-  const ms=db.matches.filter(m=>!f||m.game===f).sort((a,b)=>b.date.localeCompare(a.date));
-  document.getElementById('hList').innerHTML=ms.length?ms.map(m=>`<div class="hist-item">
-   <b>${esc(gName(m.game))}</b> — ${new Date(m.date).toLocaleDateString('fr-FR')}
-   <button class="del" style="float:right" onclick="delMatch('${m.id}')">✕</button>
-   <table>${m.results.map(r=>`<tr><td class="medal">${medal(r.pos)}</td><td>${esc(pName(r.player))}</td><td class="mut">${m.mode==='rank'?'':r.val+' pts'}</td></tr>`).join('')}</table></div>`).join('')
-   :'<p class="mut">Aucune partie.</p>';}
-function delMatch(id){if(confirm('Supprimer cette partie ?')){db.matches=db.matches.filter(m=>m.id!==id);save();}}
-
-// Données
-function exportData(){const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));
-  a.download='scores-jeux-'+new Date().toISOString().slice(0,10)+'.json';a.click();}
-function importData(e){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);
-  if(!d.games||!d.players||!d.matches)throw 0;db=d;save();alert('Import réussi');}catch{alert('Fichier invalide');}};
-  r.readAsText(e.target.files[0]);}
-function resetAll(){if(confirm('Tout effacer définitivement ?')){db={games:[],players:[],matches:[]};current=[];save();}}
-
-// Rendu global
-function renderAll(){
-  const gOpts=db.games.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('');
-  ['pGame','clGame'].forEach(id=>{const s=document.getElementById(id),v=s.value;s.innerHTML=gOpts;if(v)s.value=v;});
-  const hf=document.getElementById('hFilter'),hv=hf.value;hf.innerHTML='<option value="">Tous les jeux</option>'+gOpts;hf.value=hv;
-  document.getElementById('pAddPlayer').innerHTML=db.players.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
-  document.getElementById('gList').innerHTML=db.games.map(g=>`<tr><td>${esc(g.name)}</td><td>${MODES[g.mode]}</td>
-    <td>${db.matches.filter(m=>m.game===g.id).length}</td><td><button class="del" onclick="delGame('${g.id}')">✕</button></td></tr>`).join('');
-  document.getElementById('plList').innerHTML=db.players.map(p=>`<tr><td>${esc(p.name)}</td>
-    <td>${db.matches.filter(m=>m.results.some(r=>r.player===p.id)).length}</td><td><button class="del" onclick="delPlayer('${p.id}')">✕</button></td></tr>`).join('');
-  renderMatch();renderRankGame();
-  document.getElementById('clGenTable').innerHTML=standingsTable(standings(db.matches));
-  renderHistory();}
-document.getElementById('pGame').onchange=renderMatch;
-document.getElementById('pDate').value=new Date().toISOString().slice(0,10);
-renderAll();
+function renderHistory(){const f=document.getElementById('hFilter').value,ms=db.matches.filter(m=>!f||m.game===f).sort((a,b)=>(b.date||'').localeCompare(a.date||''));document.getElementById('hList').innerHTML=ms.length?ms.map(m=>{const d=new Date(`${m.date||''}T12:00:00`);return `<article class="history-item"><div class="history-title"><span>${esc(gName(m.game))} <span class="muted">· ${Number.isNaN(+d)?esc(m.date||''):d.toLocaleDateString('fr-FR')}</span></span><button class="icon danger" onclick="delMatch('${esc(m.id)}')" aria-label="Supprimer cette partie">×</button></div><div class="table-wrap"><table>${(m.results||[]).map(r=>`<tr><td class="medal">${medal(Number(r.pos))}</td><td>${esc(pName(r.player))}</td><td class="muted">${m.mode==='rank'?'':`${esc(r.val)} pts`}</td></tr>`).join('')}</table></div>${Array.isArray(m.rounds)&&m.rounds.length?`<details><summary class="muted">Voir les ${m.rounds.length} manches</summary><p class="muted">${m.rounds.map((r,i)=>`Manche ${i+1} : ${r.join(' · ')} pts`).join('<br>')}</p></details>`:''}</article>`;}).join(''):'<p class="empty">Aucune partie ne correspond à ce filtre.</p>';}
+function delMatch(id){if(confirm('Supprimer cette partie de l’historique ?')){recordUndo('Partie supprimée');db.matches=db.matches.filter(m=>m.id!==id);save();}}
+// Import et export
+function exportData(){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=url;a.download=`scores-jeux-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function shareExport(){const file=new File([JSON.stringify(db,null,2)],`scores-jeux-${new Date().toISOString().slice(0,10)}.json`,{type:'application/json'});try{if(navigator.canShare?.({files:[file]})&&navigator.share)await navigator.share({files:[file],title:'Sauvegarde des scores',text:'Sauvegarde de mes parties'});else exportData();}catch(e){if(e.name!=='AbortError')alert('Le partage natif a échoué ; utilisez Exporter en JSON.');}}
+const TOKEN_KEY='boardgame-gist-token-v1',GIST_KEY='boardgame-gist-id-v1';function syncFields(){document.getElementById('gistToken').value=localStorage.getItem(TOKEN_KEY)||'';document.getElementById('gistId').value=localStorage.getItem(GIST_KEY)||'';document.getElementById('gistToken').oninput=e=>localStorage.setItem(TOKEN_KEY,e.target.value.trim());document.getElementById('gistId').oninput=e=>localStorage.setItem(GIST_KEY,e.target.value.trim());}
+function syncStatus(t){document.getElementById('syncStatus').textContent=t;}
+function mergeDB(a,b){const mergeList=(x,y)=>{const m=new Map();[...(x||[]),...(y||[])].forEach(o=>{if(!o?.id)return;const prev=m.get(o.id),ts=v=>{const n=Date.parse(v?.updatedAt||v?.createdAt||v?.date||'');return Number.isFinite(n)?n:0};if(!prev||ts(o)>=ts(prev))m.set(o.id,o);});return [...m.values()]};const out={games:mergeList(a.games,b.games),players:mergeList(a.players,b.players),matches:mergeList(a.matches,b.matches)};if(a.inProgress||b.inProgress){const x=a.inProgress,y=b.inProgress;out.inProgress=!x?y:!y?x:(Date.parse(x.updatedAt||0)>=Date.parse(y.updatedAt||0)?x:y);}out.updatedAt=new Date().toISOString();return out;}
+async function gistRequest(method,id,body){const token=document.getElementById('gistToken').value.trim();if(!token)return syncStatus('Saisissez un jeton GitHub avec la portée gist.');localStorage.setItem(TOKEN_KEY,token);const headers={'Authorization':`Bearer ${token}`,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};const res=await fetch(id?`https://api.github.com/gists/${encodeURIComponent(id)}`:'https://api.github.com/gists',{method,headers,...(body?{body:JSON.stringify(body)}:{})});if(!res.ok)throw Error(`GitHub a répondu ${res.status}. Vérifiez le jeton, la connexion et l’ID du gist.`);return res.json();}
+async function sendGist(){try{const id=document.getElementById('gistId').value.trim();const payload={description:'Sauvegarde privée — Autour de la table',public:false,files:{'scores-jeux.json':{content:JSON.stringify(db,null,2)}}};const result=await gistRequest(id?'PATCH':'POST',id,payload);document.getElementById('gistId').value=result.id;localStorage.setItem(GIST_KEY,result.id);syncStatus(`Sauvegarde envoyée dans le gist privé ${result.id}.`);}catch(e){syncStatus(e.message);}}
+async function fetchGist(){try{const id=document.getElementById('gistId').value.trim();if(!id)return syncStatus('Saisissez l’ID de votre gist, ou envoyez d’abord une sauvegarde depuis cet appareil.');const gist=await gistRequest('GET',id);const file=gist.files?.['scores-jeux.json'];if(!file)throw Error('Le fichier scores-jeux.json est absent de ce gist.');const remote=JSON.parse(file.content),merged=mergeDB(db,remote);db=merged;current=[];save();syncStatus('Récupération terminée : données fusionnées par identifiant et horodatage.');}catch(e){syncStatus(e.message);}}
+function forgetGistToken(){localStorage.removeItem(TOKEN_KEY);document.getElementById('gistToken').value='';syncStatus('Jeton effacé de ce navigateur. Pensez à le révoquer dans GitHub si nécessaire.');}
+let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('installBtn').hidden=false;});async function installApp(){if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('installBtn').hidden=true;}else alert('Sur iPhone/iPad : ouvrez le menu Partager de Safari, puis « Sur l’écran d’accueil ».');}
+function initPWA(){if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker indisponible',e));const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.matchMedia('(display-mode: standalone)').matches;document.getElementById('installBtn').hidden=!ios;document.getElementById('iosInstallHelp').hidden=!ios;}
+function importData(e){const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.games)||!Array.isArray(d.players)||!Array.isArray(d.matches))throw Error('format');d.games.forEach(g=>{if(!g.mode)g.mode='high';});if(d.inProgress&&(!Array.isArray(d.inProgress.players)||!Array.isArray(d.inProgress.rounds)||!d.games.some(g=>g.id===d.inProgress.game)))delete d.inProgress;db=d;current=[];save();alert('Import réussi.');}catch(err){alert('Fichier invalide : vérifiez qu’il s’agit d’une sauvegarde de Scores Jeux de Société.');}finally{e.target.value='';}};r.readAsText(file);}
+function resetAll(){if(confirm('Tout effacer définitivement, y compris la partie en cours ?')){recordUndo('Toutes les données effacées');db=defaultDB();current=[];save();}}
+// Affichage global
+function renderAll(){const gOpts=db.games.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');['pGame','clGame'].forEach(id=>{const s=document.getElementById(id),v=s.value;s.innerHTML=id==='pGame'?`<option value="">Choisir un jeu…</option>${gOpts}`:`<option value="">Tous les jeux</option>${gOpts}`;if(v)s.value=v;});const hf=document.getElementById('hFilter'),hv=hf.value;hf.innerHTML=`<option value="">Tous les jeux</option>${gOpts}`;if(hv)hf.value=hv;const players=document.getElementById('pAddPlayer'),pv=players.value;players.innerHTML=`<option value="">Choisir un joueur…</option>${db.players.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}`;if(pv)players.value=pv;
+ document.getElementById('gList').innerHTML=db.games.map(g=>`<tr><td><b>${esc(g.name)}</b></td><td class="game-mode">${esc(MODES[g.mode]||MODES.high)}</td><td>${db.matches.filter(m=>m.game===g.id).length}</td><td><button class="icon danger" onclick="delGame('${esc(g.id)}')" aria-label="Supprimer ${esc(g.name)}">×</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">Aucun jeu pour l’instant.</td></tr>';
+ document.getElementById('plList').innerHTML=db.players.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${db.matches.filter(m=>m.results?.some(r=>r.player===p.id)).length}</td><td><button class="icon danger" onclick="delPlayer('${esc(p.id)}')" aria-label="Supprimer ${esc(p.name)}">×</button></td></tr>`).join('')||'<tr><td colspan="3" class="muted">Aucun joueur pour l’instant.</td></tr>';
+ renderMatch();renderRankGame();document.getElementById('clGenTable').innerHTML=standingsTable(standings(db.matches));renderHistory();}
+document.getElementById('pGame').onchange=renderMatch;document.getElementById('pDate').value=new Date().toISOString().slice(0,10);syncFields();renderAll();initPWA();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('deleteDialog').hidden)closeDeleteDialog();if(e.key==='Tab'&&!document.getElementById('deleteDialog').hidden){const d=document.getElementById('deleteDialog'),f=[...d.querySelectorAll('input,button:not(:disabled)')];if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus();}}});
 </script>
-</body>
-</html>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+</body></html>
