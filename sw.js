@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'autour-table-v3';
+const CACHE_NAME = 'autour-table-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
